@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jiandong Pei — Independent SAP BTP Architecture Consultant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Independent SAP BTP architecture consultant. Helping SAP customers and partners design and ship end-to-end BTP landscapes: Build Code/Joule, CAP/LCAP multitenancy, security, HANA Cloud, Cloud Foundry, Kyma, and Work Zone integration."
+  />
+  <meta property="og:title" content="Jiandong Pei — Independent SAP BTP Architecture Consultant" />
+  <meta property="og:description" content="End-to-end SAP BTP landscape design, Build Code/Joule, CAP/LCAP multitenancy, security, HANA Cloud, Cloud Foundry, Kyma, and Work Zone integration." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://peijiandong.com/" />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card: #101827;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-strong: rgba(59, 130, 246, 0.18);
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(148, 163, 184, 0.25);
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.65);
+      --radius-xl: 18px;
+      --radius-2xl: 26px;
+      --max-width: 980px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b1120 0, #020617 50%, #000 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 32px 18px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 42px 12px 72px;
+      }
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout */
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .name-title {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .name {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tagline {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 540px;
+    }
+
+    .contact-inline {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .contact-inline a {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .brand-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .contact-inline {
+        align-items: flex-start;
+      }
+    }
+
+    .hero {
+      border-radius: var(--radius-2xl);
+      padding: 24px 20px 26px;
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.9),
+        rgba(15, 23, 42, 0.94)
+      );
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.4fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-main h1 {
+      font-size: 1.95rem;
+      margin: 0 0 8px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-main h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .hero-main p {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 46rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 120ms ease, box-shadow 120ms ease,
+                  background 120ms ease, border-color 120ms ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      border-color: rgba(191, 219, 254, 0.9);
+      color: white;
+      box-shadow: 0 16px 30px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 20px 38px rgba(37, 99, 235, 0.5);
+      text-decoration: none;
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.8);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 163, 184, 1);
+      background: rgba(15, 23, 42, 1);
+      text-decoration: none;
+    }
+
+    .btn span.icon {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .hero-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-radius: var(--radius-xl);
+      padding: 10px 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.55);
+      background: radial-gradient(circle at top left, #0b1120 0, #020617 55%);
+    }
+
+    .hero-meta strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 30px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .section-title span {
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, #0f172a 0, #020617 90%);
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 18px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .card-highlight {
+      border-radius: var(--radius-xl);
+      padding: 14px 14px 15px;
+      border: 1px solid rgba(59, 130, 246, 0.8);
+      background: radial-gradient(circle at top left, #1d283a 0, #020617 85%);
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.8);
+    }
+
+    .card-highlight h3 {
+      color: #e5edff;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 6px 0 0;
+    }
+
+    li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 3px;
+    }
+
+    .two-col-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px 28px;
+    }
+
+    @media (min-width: 768px) {
+      .two-col-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .two-col-list li {
+      margin-bottom: 2px;
+    }
+
+    .contact-block {
+      border-radius: var(--radius-2xl);
+      padding: 18px 18px 20px;
+      border: 1px solid var(--accent-strong);
+      background: radial-gradient(circle at top left, var(--accent-soft) 0, #020617 75%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .contact-block p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #e5e7eb;
+    }
+
+    .contact-lines {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      opacity: 0.75;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand-row">
+        <div class="name-title">
+          <div class="name">Jiandong Pei</div>
+          <div class="tagline">
+            Independent SAP BTP architecture consultant, helping SAP customers and partners design and ship end-to-end BTP landscapes that actually work in production.
+          </div>
+        </div>
+        <div class="contact-inline">
+          <a href="mailto:pei_jiandong@hotmail.com">pei_jiandong@hotmail.com</a>
+          <a href="https://www.linkedin.com/in/peijiandong/" target="_blank" rel="noopener">linkedin.com/in/peijiandong</a>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div class="hero-main">
+          <h1>Independent SAP BTP Architecture Consultant</h1>
+          <h2>From blank global account to production-grade BTP landscape.</h2>
+          <p>
+            I work with SAP customers, partners, and internal product teams to design, harden, and rescue SAP BTP landscapes:
+            Build Code/Joule, CAP/LCAP multitenancy, security, HANA Cloud, Cloud Foundry, Kyma, and Work Zone integration.
+          </p>
+
+          <div class="hero-badges">
+            <span class="badge">
+              <span class="badge-dot"></span>
+              10+ years across SAP BTP & extension tooling
+            </span>
+            <span class="badge">Build Code / Joule enablement</span>
+            <span class="badge">CAP / LCAP multitenant SaaS</span>
+            <span class="badge">XSUAA / OAuth2 / JWT security</span>
+            <span class="badge">HANA Cloud + HDI integration</span>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="mailto:pei_jiandong@hotmail.com?subject=SAP%20BTP%20Architecture%20Consulting%20Inquiry">
+              <span class="icon">✉️</span>
+              <span>Discuss a BTP project</span>
+            </a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/peijiandong/" target="_blank" rel="noopener">
+              <span class="icon">🔗</span>
+              <span>View LinkedIn profile</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <strong>Typical clients:</strong> SAP customers, SAP partners, and internal product teams who need
+            a production-ready BTP landscape, a realistic multi-tenant design, or help unblocking a complex extension scenario.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- What I Do -->
+      <section>
+        <div class="section-title"><span>01</span> &nbsp;What I do</div>
+        <div class="grid grid-2">
+          <div class="card card-highlight">
+            <h3>BTP Landscape Architecture from Zero</h3>
+            <p>
+              Designing complete SAP BTP landscapes starting from a blank global account:
+              global account & directories, subaccount layout, entitlements, runtimes, and security boundaries.
+            </p>
+            <ul>
+              <li>Subaccount & directory structure aligned to business and lifecycle</li>
+              <li>Cloud Foundry & Kyma runtime strategy</li>
+              <li>HANA Cloud + HDI, connectivity, destinations, and routing</li>
+              <li>Security, trust configuration, and tenant isolation strategy</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Build Code / Joule & Developer Experience</h3>
+            <p>
+              Helping teams adopt SAP Build Code and Joule for real projects, without relying only on demos and boosters.
+            </p>
+            <ul>
+              <li>Build Code environment setup in complex landscapes</li>
+              <li>Project templates, CI/CD integration, and governance</li>
+              <li>Aligning Build Code with CAP/LCAP and extension scenarios</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Multitenant SaaS & Security Architecture</h3>
+            <p>
+              Turning CAP/LCAP projects into robust SaaS offerings with proper multitenancy, security, and lifecycle management.
+            </p>
+            <ul>
+              <li>Tenant onboarding & lifecycle design (subscriptions, routing, provisioning)</li>
+              <li>XSUAA, OAuth2, JWT, and role-based access</li>
+              <li>Data isolation patterns on HANA Cloud</li>
+              <li>Operations model for upgrades and extensions</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Project Rescue & Architecture Review</h3>
+            <p>
+              Stepping into complex or stalled BTP projects, understanding what is already built, and designing a practical way forward.
+            </p>
+            <ul>
+              <li>Independent architecture and landscape review</li>
+              <li>Root-cause analysis of performance, security, or integration issues</li>
+              <li>Concrete action plan with prioritized fixes and refactoring steps</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expertise -->
+      <section>
+        <div class="section-title"><span>02</span> &nbsp;Expertise</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Platforms & Services</h3>
+            <ul class="two-col-list">
+              <li>SAP BTP Global Account & subaccounts</li>
+              <li>Cloud Foundry runtime</li>
+              <li>Kyma / Kubernetes runtime</li>
+              <li>HANA Cloud & HDI containers</li>
+              <li>Event Mesh & event-driven design</li>
+              <li>Destinations, connectivity, and routing</li>
+              <li>SAP Build Code / Joule</li>
+              <li>SAP Build Apps & process automation (as part of larger designs)</li>
+              <li>SAP Work Zone (incl. managed approuter)</li>
+              <li>Cloud Logging, monitoring, and operations</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Architecture Topics</h3>
+            <ul class="two-col-list">
+              <li>End-to-end BTP landscape design</li>
+              <li>Multitenant SaaS on CAP/LCAP</li>
+              <li>Extension patterns for S/4HANA & SAP solutions</li>
+              <li>XSUAA / OAuth2 / JWT security</li>
+              <li>API exposure & routing via approuter</li>
+              <li>Integration of custom apps with Work Zone</li>
+              <li>DevOps, CI/CD, and environment strategy</li>
+              <li>Performance, reliability, and resilience</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Typical Engagements -->
+      <section>
+        <div class="section-title"><span>03</span> &nbsp;Typical engagements</div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>BTP Landscape Accelerator<br />&nbsp;</h3>
+            <p>
+              Short, focused engagement to design or validate your BTP landscape before (or during) implementation.
+            </p>
+            <ul>
+              <li>Current state analysis (or planned design review)</li>
+              <li>Target landscape and reference diagrams</li>
+              <li>Runtime, security, and tenant strategy</li>
+              <li>Concrete next steps for your team</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Co-Architecture for Strategic Projects</h3>
+            <p>
+              Ongoing collaboration with your architects and senior developers on a strategic BTP initiative.
+            </p>
+            <ul>
+              <li>Architecture sessions and design decisions</li>
+              <li>Multitenancy, security, and integration patterns</li>
+              <li>Review of key implementation milestones</li>
+              <li>Trusted sparring partner for your technical leadership</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Architecture Review & Rescue</h3>
+            <p>
+              When a project is stuck or drifting, I provide a clear technical assessment and a pragmatic recovery plan.
+            </p>
+            <ul>
+              <li>Independent review of what has been built</li>
+              <li>Identification of structural issues and risks</li>
+              <li>Prioritized refactoring / redesign plan</li>
+              <li>Optionally, ongoing guidance during the fix</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Work Style (high-level, anonymized) -->
+      <section>
+        <div class="section-title"><span>04</span> &nbsp;Selected work (high level)</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>End-to-end BTP setups from a blank global account</h3>
+            <p>
+              Repeatedly designed and implemented complete BTP landscapes for internal SAP teams and complex projects,
+              starting from an empty global account and ending with production-ready environments.
+            </p>
+            <ul>
+              <li>Global account, directory, and subaccount strategy</li>
+              <li>Cloud Foundry & Kyma runtime setup and integration</li>
+              <li>HANA Cloud, HDI, destinations, and security configuration</li>
+              <li>Operational model for multiple landscapes (dev/test/prod)</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>LCAP, Work Zone, and complex integrations</h3>
+            <p>
+              Worked on challenging integration scenarios where low-code, classic BTP services, and Work Zone had to work together in a coherent architecture.
+            </p>
+            <ul>
+              <li>Bringing together CAP/LCAP, custom services, and Work Zone</li>
+              <li>Solving multi-tenant and routing challenges in real projects</li>
+              <li>Turning internal proof-of-concepts into maintainable solutions</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- How I Work + Contact -->
+      <section>
+        <div class="section-title"><span>05</span> &nbsp;How I work</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Approach</h3>
+            <ul>
+              <li><strong>Understand the reality first.</strong> Tools, slides, and diagrams are useful, but the starting point is always your current constraints, people, and timelines.</li>
+              <li><strong>Design for production, not for demos.</strong> Architectures must survive real traffic, real users, and real operations.</li>
+              <li><strong>Keep it explainable.</strong> Every important decision should be explainable to your team in simple language.</li>
+              <li><strong>Build internal capability.</strong> A good engagement should leave your own team stronger, not dependent.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="contact-block">
+              <p><strong>Interested in working together?</strong></p>
+              <p>
+                The easiest way to start is with a short, focused call about a concrete BTP project, challenge, or question.
+              </p>
+              <div class="hero-buttons" style="margin-top: 4px;">
+                <a class="btn btn-primary" href="mailto:pei_jiandong@hotmail.com?subject=SAP%20BTP%20Architecture%20Consulting%20Inquiry">
+                  <span class="icon">✉️</span>
+                  <span>Email Jiandong</span>
+                </a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/in/peijiandong/" target="_blank" rel="noopener">
+                  <span class="icon">🔗</span>
+                  <span>Connect on LinkedIn</span>
+                </a>
+              </div>
+              <div class="contact-lines">
+                <div>Email: <a href="mailto:pei_jiandong@hotmail.com">pei_jiandong@hotmail.com</a></div>
+                <div>LinkedIn: <a href="https://www.linkedin.com/in/peijiandong/" target="_blank" rel="noopener">linkedin.com/in/peijiandong</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Jiandong Pei · Independent SAP BTP Architecture Consultant
+    </footer>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
